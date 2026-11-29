@@ -47,9 +47,12 @@ int main(void) {
 
 
 int main(void) {
+
+  char str[50] = "1E100";
+  parse_config(str);
   char src[50];
-  char *antihydra = "1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA";
-  char *bb5 = "1RB1LC_1RC1RB_1RD0LE_1LA1LD_---0LA_1RA1RA";
+  char antihydra[50] = "1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA";
+  char bb5[50] = "1RB1LC_1RC1RB_1RD0LE_1LA1LD_---0LA_1RA1RA";
 
   uint8_t choice;
   printf("Select a Turing Machine\n");
@@ -83,7 +86,10 @@ int main(void) {
   TuringMachine *tm = tm_new(instructions);
   
   BFSBR *decider = gen_BFSBR(tm);
-  run_br_bfs(decider, 15);
+
+  run_br_bfs(decider, 10);
+  printf("2");
+  fflush(stdout);
   gen_graphviz(decider->root);
   printf("Req State: %c\n", decider->root->children[0]->state + 'A');
 
@@ -104,4 +110,3 @@ int main(void) {
 }
 
 #endif
-

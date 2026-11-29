@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 size_t counter = 0;
 // Not optimal but proportionally irrelevant
@@ -459,20 +460,9 @@ void br_bfs_step(BFSBR *decider, HaltConfig *config)
     {
       new_dir = !config->tape->head_dir;
       new_pos = 0;
-
     }
     else
       new_pos = new_pos + dir;
-
-    /*
-    printf("Dir: %i", dir);
-    printf("Cycle index: %i\n", i);
-    printf("Old dir: %i, Old pos: %i\n", config->tape->head_dir, config->tape->head_pos);
-
-    printf("New dir: %i, New pos: %i\n", new_dir, new_pos);
-    printf("Read: %i\n", read_to_pos(config->tape, new_dir, new_pos));
-    printf("Write value: %i\n", entry->req_symbol[i]);
-    */
 
     if(entry->req_symbol[i] != read_to_pos(config->tape, new_dir, new_pos))
       if((new_dir && new_pos < config->known_sup) || (!new_dir && new_pos < config->known_inf))
@@ -533,4 +523,53 @@ void run_br_bfs(BFSBR *decider, size_t num_iterations)
     decider->l2 = NULL;
     decider->l2_size = 0;
   }
+}
+
+void catchar(char *str, char c)
+{
+  size_t len = strlen(str);
+  str[len] = c;
+  str[len+1] = '\0';
+}
+
+HaltConfig *parse_config(char *src)
+{
+  // Assumes that the src is perfectly valid
+  char *ptr = src;
+  size_t idx = 0;
+  char tape[50] = "";
+  while(!isalpha(*ptr))
+  {
+    catchar(tape, *ptr);
+
+    ptr++;
+    idx++;
+  }
+
+  char state = *ptr;
+  size_t head_idx = idx;
+  ptr++;
+  idx++;
+
+  while(idx < strlen(src))
+  {
+    catchar(tape, *ptr);
+    idx++;
+    ptr++;
+  }
+
+  printf(tape);
+  Tape *normal_tape = tape_new();
+  for(int i = 0; i < strlen(tape); i++)
+  {
+    write_to_pos(normal_tape, (bool)(tape[i] - '0'), 1, i);
+  }
+
+  normal_tape->head_pos = head_idx;
+
+  HaltConfig *config = halt_config_new(state - 'A', normal_tape);
+  config->known_inf = 0;
+  config->known_sup = strlen(tape);
+
+  dump_config(config);
 }

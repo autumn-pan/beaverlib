@@ -4,7 +4,6 @@
 
 #include "tm.h"
 
-
 uint64_t iabs(int64_t n)
 {
   int64_t mask = n >> 63;

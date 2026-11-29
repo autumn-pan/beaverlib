@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdlib.h>
+#include <ctype.h>
 
 #include "tape.h"
 #include "tm.h"
@@ -74,5 +75,5 @@ typedef struct {
 
 void run_br_bfs(BFSBR *decider, size_t num_iterations);
 BFSBR *gen_BFSBR(TuringMachine *tm);
-
+HaltConfig *parse_config(char *src);
 #endif

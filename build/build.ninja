@@ -52,7 +52,7 @@ build cmake_object_order_depends_target_excalibur: phony || .
 build CMakeFiles/excalibur.dir/src/parser.c.o: C_COMPILER__excalibur_unscanned_Debug /home/autumn/Documents/mprojects/orangutan/src/parser.c || cmake_object_order_depends_target_excalibur
   CONFIG = Debug
   DEP_FILE = CMakeFiles/excalibur.dir/src/parser.c.o.d
-  FLAGS = -g -O3 -march=native -flto
+  FLAGS = -g
   INCLUDES = -I/home/autumn/Documents/mprojects/orangutan/include
   OBJECT_DIR = CMakeFiles/excalibur.dir
   OBJECT_FILE_DIR = CMakeFiles/excalibur.dir/src
@@ -61,7 +61,7 @@ build CMakeFiles/excalibur.dir/src/parser.c.o: C_COMPILER__excalibur_unscanned_D
 build CMakeFiles/excalibur.dir/src/deciders/forward_sim.c.o: C_COMPILER__excalibur_unscanned_Debug /home/autumn/Documents/mprojects/orangutan/src/deciders/forward_sim.c || cmake_object_order_depends_target_excalibur
   CONFIG = Debug
   DEP_FILE = CMakeFiles/excalibur.dir/src/deciders/forward_sim.c.o.d
-  FLAGS = -g -O3 -march=native -flto
+  FLAGS = -g
   INCLUDES = -I/home/autumn/Documents/mprojects/orangutan/include
   OBJECT_DIR = CMakeFiles/excalibur.dir
   OBJECT_FILE_DIR = CMakeFiles/excalibur.dir/src/deciders
@@ -70,7 +70,7 @@ build CMakeFiles/excalibur.dir/src/deciders/forward_sim.c.o: C_COMPILER__excalib
 build CMakeFiles/excalibur.dir/src/deciders/backward.c.o: C_COMPILER__excalibur_unscanned_Debug /home/autumn/Documents/mprojects/orangutan/src/deciders/backward.c || cmake_object_order_depends_target_excalibur
   CONFIG = Debug
   DEP_FILE = CMakeFiles/excalibur.dir/src/deciders/backward.c.o.d
-  FLAGS = -g -O3 -march=native -flto
+  FLAGS = -g
   INCLUDES = -I/home/autumn/Documents/mprojects/orangutan/include
   OBJECT_DIR = CMakeFiles/excalibur.dir
   OBJECT_FILE_DIR = CMakeFiles/excalibur.dir/src/deciders
@@ -79,7 +79,7 @@ build CMakeFiles/excalibur.dir/src/deciders/backward.c.o: C_COMPILER__excalibur_
 build CMakeFiles/excalibur.dir/src/deciders/fsim.c.o: C_COMPILER__excalibur_unscanned_Debug /home/autumn/Documents/mprojects/orangutan/src/deciders/fsim.c || cmake_object_order_depends_target_excalibur
   CONFIG = Debug
   DEP_FILE = CMakeFiles/excalibur.dir/src/deciders/fsim.c.o.d
-  FLAGS = -g -O3 -march=native -flto
+  FLAGS = -g
   INCLUDES = -I/home/autumn/Documents/mprojects/orangutan/include
   OBJECT_DIR = CMakeFiles/excalibur.dir
   OBJECT_FILE_DIR = CMakeFiles/excalibur.dir/src/deciders
@@ -88,7 +88,7 @@ build CMakeFiles/excalibur.dir/src/deciders/fsim.c.o: C_COMPILER__excalibur_unsc
 build CMakeFiles/excalibur.dir/src/tape.c.o: C_COMPILER__excalibur_unscanned_Debug /home/autumn/Documents/mprojects/orangutan/src/tape.c || cmake_object_order_depends_target_excalibur
   CONFIG = Debug
   DEP_FILE = CMakeFiles/excalibur.dir/src/tape.c.o.d
-  FLAGS = -g -O3 -march=native -flto
+  FLAGS = -g
   INCLUDES = -I/home/autumn/Documents/mprojects/orangutan/include
   OBJECT_DIR = CMakeFiles/excalibur.dir
   OBJECT_FILE_DIR = CMakeFiles/excalibur.dir/src
@@ -97,7 +97,7 @@ build CMakeFiles/excalibur.dir/src/tape.c.o: C_COMPILER__excalibur_unscanned_Deb
 build CMakeFiles/excalibur.dir/main.c.o: C_COMPILER__excalibur_unscanned_Debug /home/autumn/Documents/mprojects/orangutan/main.c || cmake_object_order_depends_target_excalibur
   CONFIG = Debug
   DEP_FILE = CMakeFiles/excalibur.dir/main.c.o.d
-  FLAGS = -g -O3 -march=native -flto
+  FLAGS = -g
   INCLUDES = -I/home/autumn/Documents/mprojects/orangutan/include
   OBJECT_DIR = CMakeFiles/excalibur.dir
   OBJECT_FILE_DIR = CMakeFiles/excalibur.dir

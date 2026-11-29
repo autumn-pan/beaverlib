@@ -80,12 +80,19 @@ HaltConfig *halt_config_new(uint8_t state, Tape *tape)
   config->num_children = 0;
   config->state = state;
   config->tape = tape;
+  config->children = NULL;
 
   return config;
 }
 
 void append_config(HaltConfig *parent, HaltConfig *child)
 {
+  if(!parent || !child)
+  {
+    fprintf(stderr, "Error: Illegal parameters passed to append_config!");
+    exit(EXIT_FAILURE);
+  }
+
   parent->num_children++;
   parent->children = realloc(parent->children, parent->num_children);
 
@@ -96,6 +103,7 @@ void append_config(HaltConfig *parent, HaltConfig *child)
   }
 
   parent->children[parent->num_children - 1] = child;
+
   child->parent = parent;
 }
 
@@ -406,6 +414,12 @@ void append_BFSBR_l1(BFSBR *decider, HaltConfig *child)
 {
   decider->l1_size++;
   decider->l1 = realloc(decider->l1, sizeof(HaltConfig *)*decider->l1_size);
+  if(!decider->l1)
+  {
+    fprintf(stderr, "Error: Failed to allocate memory!");
+    exit(EXIT_FAILURE);
+  }
+
   decider->l1[decider->l1_size-1] = child;
 }
 
@@ -413,6 +427,12 @@ void append_BFSBR_l2(BFSBR *decider, HaltConfig *child)
 {
   decider->l2_size++;
   decider->l2 = realloc(decider->l2, sizeof(HaltConfig *)*decider->l2_size);
+  if(!decider->l2)
+  {
+    fprintf(stderr, "Error: Failed to allocate memory!");
+    exit(EXIT_FAILURE);
+  }
+
   decider->l2[decider->l2_size-1] = child;
 }
 
@@ -485,7 +505,6 @@ void br_bfs_step(BFSBR *decider, HaltConfig *config)
       child->known_sup++;
     else if(!new_dir && new_pos >= config->known_inf)
       child->known_inf++;
-    
     append_config(config, child);
     append_BFSBR_l2(decider, child);
   }
@@ -499,6 +518,12 @@ void run_br_bfs(BFSBR *decider, size_t num_iterations)
   {
     for(int j = 0; j < decider->l1_size; j++)
     {
+      if(!decider || !decider->l1[j])
+      {
+        fprintf(stderr, "Error: Tried to access nonexistence l1!");
+        exit(EXIT_FAILURE);
+      }
+
       br_bfs_step(decider, decider->l1[j]);
     }
 

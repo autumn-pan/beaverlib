@@ -44,6 +44,8 @@ int main(void) {
 }
 #else
 
+
+
 int main(void) {
   char src[50];
   char *antihydra = "1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA";
@@ -81,12 +83,12 @@ int main(void) {
   TuringMachine *tm = tm_new(instructions);
   
   BFSBR *decider = gen_BFSBR(tm);
-  run_br_bfs(decider, 10);
+  run_br_bfs(decider, 15);
   gen_graphviz(decider->root);
   printf("Req State: %c\n", decider->root->children[0]->state + 'A');
-  printf("\n\nForward Analysis:\n");
 
   #ifdef FSIM_ENABLED
+  printf("\n\nForward Analysis:\n");
   size_t t1 = get_current_time_ms();
   if(telemetry == 1)
     run_telemetric_fsim(instructions, 50);
@@ -102,3 +104,4 @@ int main(void) {
 }
 
 #endif
+

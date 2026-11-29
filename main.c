@@ -44,8 +44,6 @@ int main(void) {
 }
 #else
 
-
-
 int main(void) {
   char src[50];
   char *antihydra = "1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA";

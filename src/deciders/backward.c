@@ -383,7 +383,6 @@ void gen_graphviz(HaltConfig *root) {
   fprintf(file, "}");
 }
 
-
 BFSBR *gen_BFSBR(TuringMachine *tm)
 {
   BFSBR *decider = malloc(sizeof(BFSBR));
@@ -395,39 +394,66 @@ BFSBR *gen_BFSBR(TuringMachine *tm)
   decider->inverse_table = br->inverse_table;
   decider->root = br->root;
 
+  decider->l1_size = 0;
+  decider->l2_size = 0;
+
+  decider->l1 = NULL;
+  decider->l2 = NULL;
   return decider;
 }
 
 void append_BFSBR_l1(BFSBR *decider, HaltConfig *child)
 {
+  decider->l1_size++;
+  decider->l1 = realloc(decider->l1, sizeof(HaltConfig *)*decider->l1_size);
+  decider->l1[decider->l1_size-1] = child;
+}
 
+void append_BFSBR_l2(BFSBR *decider, HaltConfig *child)
+{
+  decider->l2_size++;
+  decider->l2 = realloc(decider->l2, sizeof(HaltConfig *)*decider->l2_size);
+  decider->l2[decider->l2_size-1] = child;
 }
 
 void br_bfs_step(BFSBR *decider, HaltConfig *config)
 {
+  if(!config)
+  {
+    printf("Fatal Error: Config not defined!");
+    fflush(stdout);
+    return;
+  }
+
   // Fetch the relevant inverse table entry
   InverseEntry *entry = decider->inverse_table[config->state];
 
   for(int i = 0; i < entry->num_pred; i++)
   {
-    int8_t dir = (!entry->direction[i] << 1) - 1;
-    uint8_t req_state = entry->state[i];
-    bool req_symbol = entry->req_symbol;
+    int8_t dir = (entry->direction[i] * 2) - 1;
 
     bool new_dir = config->tape->head_dir;
-    bool new_pos = config->tape->head_pos;
+    int64_t new_pos = config->tape->head_pos;
 
-    if((int64_t)config->tape->head_pos + dir < 0)
+    if(((int64_t)config->tape->head_pos + dir) < 0)
     {
       new_dir = !config->tape->head_dir;
       new_pos = 0;
+
     }
     else
       new_pos = new_pos + dir;
 
+    /*
+    printf("Dir: %i", dir);
+    printf("Cycle index: %i\n", i);
+    printf("Old dir: %i, Old pos: %i\n", config->tape->head_dir, config->tape->head_pos);
+
     printf("New dir: %i, New pos: %i\n", new_dir, new_pos);
     printf("Read: %i\n", read_to_pos(config->tape, new_dir, new_pos));
     printf("Write value: %i\n", entry->req_symbol[i]);
+    */
+
     if(entry->req_symbol[i] != read_to_pos(config->tape, new_dir, new_pos))
       if((new_dir && new_pos < config->known_sup) || (!new_dir && new_pos < config->known_inf))
         continue;
@@ -437,14 +463,49 @@ void br_bfs_step(BFSBR *decider, HaltConfig *config)
     Tape *new_tape = clone_tape(config->tape);
     new_tape->head_dir = new_dir;
     new_tape->head_pos = new_pos;
-    write2(new_tape, entry->req_symbol[i]);
+    /*
+    printf("New cloned dir: %i\n", new_tape->head_dir);
+    printf("New cloned pos: %i\n\n\n", new_tape->head_pos);
+    */
+
+    write2(new_tape, entry->new_symbol[i]);
     child = halt_config_new(entry->state[i], new_tape);
 
-    if(new_dir && new_pos > config->known_sup)
+    if(!child)
+    {
+      printf("Error: Failed to form child!");
+      fflush(stdout);
+      return;
+    }
+
+    child->known_inf = config->known_inf;
+    child->known_sup = config->known_sup;
+
+    if(new_dir && new_pos >= config->known_sup)
       child->known_sup++;
-    else if(!new_dir && new_pos > config->known_inf)
+    else if(!new_dir && new_pos >= config->known_inf)
       child->known_inf++;
     
     append_config(config, child);
+    append_BFSBR_l2(decider, child);
+  }
+}
+
+void run_br_bfs(BFSBR *decider, size_t num_iterations)
+{
+  append_BFSBR_l1(decider, decider->root);
+
+  for(int i = 0; i < num_iterations; i++)
+  {
+    for(int j = 0; j < decider->l1_size; j++)
+    {
+      br_bfs_step(decider, decider->l1[j]);
+    }
+
+    free(decider->l1);
+    decider->l1 = decider->l2;
+    decider->l1_size = decider->l2_size;
+    decider->l2 = NULL;
+    decider->l2_size = 0;
   }
 }

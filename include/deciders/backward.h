@@ -63,11 +63,16 @@ void dump_config(HaltConfig *config);
 void gen_graphviz(HaltConfig *root);
 
 typedef struct {
-  HaltConfig *old_list;
-  HaltConfig *new_list;
+  HaltConfig **l1;
+  HaltConfig **l2;
+  size_t l1_size;
+  size_t l2_size;
 
   HaltConfig *root;
   InverseEntry **inverse_table;
 } BFSBR;
+
+void run_br_bfs(BFSBR *decider, size_t num_iterations);
+BFSBR *gen_BFSBR(TuringMachine *tm);
 
 #endif

@@ -44,12 +44,7 @@ int main(void) {
 }
 #else
 
-
-
 int main(void) {
-
-  char str[50] = "1E100";
-  parse_config(str);
   char src[50];
   char antihydra[50] = "1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA";
   char bb5[50] = "1RB1LC_1RC1RB_1RD0LE_1LA1LD_---0LA_1RA1RA";
@@ -87,6 +82,14 @@ int main(void) {
   
   BFSBR *decider = gen_BFSBR(tm);
 
+  #ifdef CUSTOM_ROOT_ENABLED
+  char root_src[50];
+  printf("Enter custom BR root: ");
+  scanf("%s", &root_src); 
+  free(decider->root);
+  decider->root = parse_config(root_src);
+  #endif
+
   run_br_bfs(decider, 10);
   printf("2");
   fflush(stdout);
@@ -108,5 +111,6 @@ int main(void) {
     printf("Ops per second: %llu\n", 1000000000000/(t2-t1));
   #endif
 }
+
 
 #endif

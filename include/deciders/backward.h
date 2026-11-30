@@ -47,6 +47,7 @@ typedef struct halt_config
   size_t known_inf;
 
   Tape *tape;
+  size_t global_id;
 } HaltConfig;
 
 typedef struct
@@ -76,4 +77,6 @@ typedef struct {
 void run_br_bfs(BFSBR *decider, size_t num_iterations);
 BFSBR *gen_BFSBR(TuringMachine *tm);
 HaltConfig *parse_config(char *src);
+
+
 #endif

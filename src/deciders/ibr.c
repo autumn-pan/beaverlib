@@ -20,10 +20,12 @@ TuringMachine *config2tm(IBR *ibr, HaltConfig *config, size_t runtime)
 
 void run_loop_detection()
 {
-
+  
 }
 
 void run(Instruction *instructions) 
 {
   
 }
+
+

@@ -203,3 +203,4 @@ int tm_step(TuringMachine *tm)
 
   return 1;
 }
+

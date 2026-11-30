@@ -46,7 +46,6 @@ InverseEntry *inverse_entry_gen(TuringMachine *tm, uint8_t state)
   }
 
   // Process the candidate list
-
   entry->direction = calloc(entry->num_pred, sizeof(bool));
   entry->new_symbol = calloc(entry->num_pred, sizeof(bool));
   entry->req_symbol = calloc(entry->num_pred, sizeof(bool));
@@ -77,6 +76,9 @@ HaltConfig *halt_config_new(uint8_t state, Tape *tape)
     fflush(stdout);
     return NULL;
   }
+
+  counter++;
+  config->global_id = counter - 1;
 
   config->num_children = 0;
   config->state = state;
@@ -371,8 +373,15 @@ void dump_graph(HaltConfig *config, FILE *file)
   for(int i = 0; i < config->num_children; i++)
   {
     fprintf(file, "\"");
+
+
+    fprintf(file, "%i | ", config->global_id);
+
+
     dump_config_to_file(config, file);
     fprintf(file, "\" -> \"");
+    fprintf(file, "%i | ", config->children[i]->global_id);
+
     dump_config_to_file(config->children[i], file);
     fprintf(file, "\"");
     fprintf(file, "\n");
@@ -558,7 +567,6 @@ HaltConfig *parse_config(char *src)
     ptr++;
   }
 
-  printf(tape);
   Tape *normal_tape = tape_new();
   for(int i = 0; i < strlen(tape); i++)
   {
@@ -571,5 +579,5 @@ HaltConfig *parse_config(char *src)
   config->known_inf = 0;
   config->known_sup = strlen(tape);
 
-  dump_config(config);
+  return config;
 }

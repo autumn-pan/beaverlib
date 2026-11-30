@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdlib.h>
+#include <ctype.h>
 
 #include "tape.h"
 #include "tm.h"
@@ -37,12 +38,16 @@ typedef struct halt_config
   size_t num_children;
   uint8_t state;
 
+  struct halt_config *parent;
+  bool has_parent;
+
   // Supremum and infimum of the known intervals on the tape
   // Since the tape is discrete, the indices themselves are not included
   size_t known_sup;
   size_t known_inf;
 
   Tape *tape;
+  size_t global_id;
 } HaltConfig;
 
 typedef struct
@@ -56,5 +61,22 @@ DeciderBR *br_decider_gen(TuringMachine *tm);
 void dump_br_table(DeciderBR *decider);
 void br_step(DeciderBR *decider, HaltConfig *config);
 bool br_step_recursive(DeciderBR *decider, HaltConfig *config);
+void dump_config(HaltConfig *config);
+void gen_graphviz(HaltConfig *root);
+
+typedef struct {
+  HaltConfig **l1;
+  HaltConfig **l2;
+  size_t l1_size;
+  size_t l2_size;
+
+  HaltConfig *root;
+  InverseEntry **inverse_table;
+} BFSBR;
+
+void run_br_bfs(BFSBR *decider, size_t num_iterations);
+BFSBR *gen_BFSBR(TuringMachine *tm);
+HaltConfig *parse_config(char *src);
+
 
 #endif

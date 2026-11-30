@@ -6,5 +6,5 @@ C_DEFINES =
 
 C_INCLUDES = -I/home/autumn/Documents/mprojects/orangutan/include
 
-C_FLAGS = -O3 -march=native -flto
+C_FLAGS = 
 

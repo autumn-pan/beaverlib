@@ -20,9 +20,7 @@ CMakeFiles/excalibur.dir/main.c.o: /home/autumn/Documents/mprojects/orangutan/ma
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -52,6 +50,7 @@ CMakeFiles/excalibur.dir/main.c.o: /home/autumn/Documents/mprojects/orangutan/ma
   /usr/include/bits/waitstatus.h \
   /usr/include/bits/wchar.h \
   /usr/include/bits/wordsize.h \
+  /usr/include/ctype.h \
   /usr/include/features-time64.h \
   /usr/include/features.h \
   /usr/include/gnu/stubs-64.h \
@@ -89,9 +88,7 @@ CMakeFiles/excalibur.dir/src/deciders/backward.c.o: /home/autumn/Documents/mproj
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -103,11 +100,13 @@ CMakeFiles/excalibur.dir/src/deciders/backward.c.o: /home/autumn/Documents/mproj
   /usr/include/bits/types/__FILE.h \
   /usr/include/bits/types/__fpos64_t.h \
   /usr/include/bits/types/__fpos_t.h \
+  /usr/include/bits/types/__locale_t.h \
   /usr/include/bits/types/__mbstate_t.h \
   /usr/include/bits/types/__sigset_t.h \
   /usr/include/bits/types/clock_t.h \
   /usr/include/bits/types/clockid_t.h \
   /usr/include/bits/types/cookie_io_functions_t.h \
+  /usr/include/bits/types/locale_t.h \
   /usr/include/bits/types/once_flag.h \
   /usr/include/bits/types/sigset_t.h \
   /usr/include/bits/types/struct_FILE.h \
@@ -121,6 +120,7 @@ CMakeFiles/excalibur.dir/src/deciders/backward.c.o: /home/autumn/Documents/mproj
   /usr/include/bits/waitstatus.h \
   /usr/include/bits/wchar.h \
   /usr/include/bits/wordsize.h \
+  /usr/include/ctype.h \
   /usr/include/endian.h \
   /usr/include/features-time64.h \
   /usr/include/features.h \
@@ -130,6 +130,8 @@ CMakeFiles/excalibur.dir/src/deciders/backward.c.o: /home/autumn/Documents/mproj
   /usr/include/stdint.h \
   /usr/include/stdio.h \
   /usr/include/stdlib.h \
+  /usr/include/string.h \
+  /usr/include/strings.h \
   /usr/include/sys/cdefs.h \
   /usr/include/sys/select.h \
   /usr/include/sys/types.h \
@@ -155,9 +157,7 @@ CMakeFiles/excalibur.dir/src/deciders/forward_sim.c.o: /home/autumn/Documents/mp
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -226,9 +226,7 @@ CMakeFiles/excalibur.dir/src/deciders/fsim.c.o: /home/autumn/Documents/mprojects
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -300,9 +298,7 @@ CMakeFiles/excalibur.dir/src/parser.c.o: /home/autumn/Documents/mprojects/orangu
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -367,9 +363,7 @@ CMakeFiles/excalibur.dir/src/tape.c.o: /home/autumn/Documents/mprojects/oranguta
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -449,8 +443,6 @@ excalibur: /usr/lib/Scrt1.o \
 
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so:
 
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a:
-
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic.so:
 
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s_asneeded.so:
@@ -473,11 +465,11 @@ excalibur: /usr/lib/Scrt1.o \
 
 /home/autumn/Documents/mprojects/orangutan/src/deciders/fsim.c:
 
-/usr/include/strings.h:
-
 /home/autumn/Documents/mprojects/orangutan/src/deciders/forward_sim.c:
 
 /usr/include/sys/select.h:
+
+/usr/include/strings.h:
 
 /usr/include/bits/types/sigset_t.h:
 
@@ -499,9 +491,13 @@ excalibur: /usr/lib/Scrt1.o \
 
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdarg.h:
 
+/usr/include/time.h:
+
 /usr/include/sys/cdefs.h:
 
-/usr/include/stdlib.h:
+/usr/lib/libc_nonshared.a:
+
+/usr/include/bits/types.h:
 
 /usr/include/string.h:
 
@@ -513,17 +509,11 @@ excalibur: /usr/lib/Scrt1.o \
 
 /usr/include/gnu/stubs-64.h:
 
-/usr/include/time.h:
-
-/usr/include/bits/stdlib-bsearch.h:
-
 /usr/include/bits/thread-shared-types.h:
 
 /usr/include/bits/types/struct_timeval.h:
 
 /usr/include/bits/stdio_lim.h:
-
-/usr/include/bits/stdio.h:
 
 CMakeFiles/excalibur.dir/src/deciders/backward.c.o:
 
@@ -553,6 +543,12 @@ CMakeFiles/excalibur.dir/src/tape.c.o:
 
 /usr/include/bits/endianness.h:
 
+CMakeFiles/excalibur.dir/src/deciders/fsim.c.o:
+
+/usr/include/bits/types/__FILE.h:
+
+/usr/include/bits/stdlib-float.h:
+
 /usr/include/bits/floatn-common.h:
 
 CMakeFiles/excalibur.dir/src/parser.c.o:
@@ -560,10 +556,6 @@ CMakeFiles/excalibur.dir/src/parser.c.o:
 /home/autumn/Documents/mprojects/orangutan/include/deciders/forward_sim.h:
 
 /usr/include/bits/long-double.h:
-
-/usr/include/features.h:
-
-/home/autumn/Documents/mprojects/orangutan/include/deciders/fsim.h:
 
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/crtbeginS.o:
 
@@ -581,6 +573,10 @@ CMakeFiles/excalibur.dir/src/parser.c.o:
 
 /usr/include/bits/stdint-least.h:
 
+/usr/include/bits/types/FILE.h:
+
+/home/autumn/Documents/mprojects/orangutan/include/tape.h:
+
 /home/autumn/Documents/mprojects/orangutan/config.h:
 
 /usr/include/bits/types/struct_FILE.h:
@@ -588,20 +584,6 @@ CMakeFiles/excalibur.dir/src/parser.c.o:
 CMakeFiles/excalibur.dir/main.c.o:
 
 /usr/include/bits/floatn.h:
-
-/usr/lib/libc_nonshared.a:
-
-/usr/include/bits/types.h:
-
-/home/autumn/Documents/mprojects/orangutan/include/tape.h:
-
-/usr/include/bits/types/FILE.h:
-
-CMakeFiles/excalibur.dir/src/deciders/fsim.c.o:
-
-/usr/include/bits/stdlib-float.h:
-
-/usr/include/bits/types/__FILE.h:
 
 /usr/include/bits/types/__fpos64_t.h:
 
@@ -641,11 +623,21 @@ CMakeFiles/excalibur.dir/src/deciders/forward_sim.c.o:
 
 /usr/include/bits/types/time_t.h:
 
+/usr/include/stdlib.h:
+
 /usr/include/bits/uintn-identity.h:
 
 /usr/include/bits/typesizes.h:
 
 /usr/include/bits/waitstatus.h:
+
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a:
+
+/usr/include/ctype.h:
+
+/home/autumn/Documents/mprojects/orangutan/include/deciders/fsim.h:
+
+/usr/include/features.h:
 
 /usr/include/gnu/stubs.h:
 

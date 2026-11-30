@@ -25,7 +25,7 @@ typedef struct {
   // Number of primary macros remains at 6
   InverseMacro *primary_macros;
 
-  InverseMacro *secondarsy_macros;
+  InverseMacro *secondary_macros;
   size_t num_sec_macros;
 } IBR;
 

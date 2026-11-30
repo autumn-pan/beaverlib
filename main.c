@@ -46,8 +46,8 @@ int main(void) {
 
 int main(void) {
   char src[50];
-  char *antihydra = "1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA";
-  char *bb5 = "1RB1LC_1RC1RB_1RD0LE_1LA1LD_---0LA_1RA1RA";
+  char antihydra[50] = "1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA";
+  char bb5[50] = "1RB1LC_1RC1RB_1RD0LE_1LA1LD_---0LA_1RA1RA";
 
   uint8_t choice;
   printf("Select a Turing Machine\n");
@@ -68,29 +68,36 @@ int main(void) {
   else
     return 3;
 
+  #ifdef FSIM_ENABLED
   uint8_t telemetry;
   printf("Would you like to enable fsim active telemetry?\n");
   printf("1. Yes\n2. No\n");
   scanf("%i", &telemetry);
   if(telemetry != 2 && telemetry != 1)
     return 3;
+  #endif
 
   Instruction **instructions = (parse_tm(src));
   TuringMachine *tm = tm_new(instructions);
   
-  DeciderBR *decider = br_decider_gen(tm);
-  if(!br_step_recursive(decider, decider->root))
-    printf("Turing machine failed to be decided within 40000 BR steps!\n");
-  else
-    printf("Turing machine nonhalting!\n");
+  BFSBR *decider = gen_BFSBR(tm);
 
+  #ifdef CUSTOM_ROOT_ENABLED
+  char root_src[50];
+  printf("Enter custom BR root: ");
+  scanf("%s", &root_src); 
+  free(decider->root);
+  decider->root = parse_config(root_src);
+  #endif
+
+  run_br_bfs(decider, 10);
+  printf("2");
+  fflush(stdout);
   gen_graphviz(decider->root);
-
   printf("Req State: %c\n", decider->root->children[0]->state + 'A');
-  dump_br_table(decider);
 
+  #ifdef FSIM_ENABLED
   printf("\n\nForward Analysis:\n");
-
   size_t t1 = get_current_time_ms();
   if(telemetry == 1)
     run_telemetric_fsim(instructions, 50);
@@ -102,6 +109,8 @@ int main(void) {
 
   if(t2-t1 != 0 && telemetry == 2)
     printf("Ops per second: %llu\n", 1000000000000/(t2-t1));
+  #endif
 }
+
 
 #endif
